@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PrivacyText from '../components/PrivacyText.astro';
+import { site, sms } from '../data/site';
+const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.postalCode}`;
+---
+<Base title="Privacy Policy" description="Privacy Policy for floydhomesandland.com: what our forms collect, how we use it, text message privacy, and how to reach us.">
+  <section class="section">
+    <div class="wrap wrap--narrow prose legal-doc">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective {sms.effective}</p>
+      <p>
+        This policy explains how {site.legalName} ("Floyd Homes and Land", "FHL", "we", "us") collects and uses information
+        through floydhomesandland.com, our campaign pages and our text messages.
+      </p>
+
+      <PrivacyText />
+
+      <h2>Contact us</h2>
+      <p>
+        {site.legalName}<br />
+        {addr}<br />
+        <a href={`tel:${site.phone.tel}`} class="phone-plain">{site.phone.display}</a><br />
+        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+      </p>
+    </div>
+  </section>
+</Base>
