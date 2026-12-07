@@ -262,3 +262,6 @@ span.todo { display: inline-block; margin: 0; padding: 2px 8px; }
 .facts div { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-family: var(--font-label); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ink); }
 .facts dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--green-deep); }
+
+/* Live site only: hide unfinished placeholders (see PUBLIC_HIDE_TODO in netlify.toml). */
+.hide-todo .todo, .hide-todo .placeholder-photo { display: none !important; }

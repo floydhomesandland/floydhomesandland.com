@@ -15,6 +15,9 @@ const fullTitle = Astro.url.pathname === '/' ? `${site.name} | Homes and land in
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // Deploy previews and branch deploys set PUBLIC_NOINDEX in netlify.toml.
 const hideFromSearch = noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
+// Production sets PUBLIC_HIDE_TODO (netlify.toml) so unfinished [[TODO]] boxes and photo
+// placeholders don't show on the live site. Previews still show them.
+const hideTodo = import.meta.env.PUBLIC_HIDE_TODO === 'true';
 const ogImage = new URL('/og-image.jpg', site.url).href;
 
 const orgSchema = {
@@ -38,7 +41,7 @@ const orgSchema = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[{ 'hide-todo': hideTodo }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
