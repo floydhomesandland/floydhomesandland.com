@@ -46,6 +46,19 @@ export const site = {
     'https://hooks.airtable.com/workflows/v1/genericWebhook/appFYyqgvckxPOcTN/wflnRbezD8AXsyxaX/wtrLaCcyr4N2Yr73L',
 };
 
+// SMS (10DLC) program. The brand name and wording here must match the Smarter Contact
+// 10DLC registration word for word. The form checkbox, /terms and /privacy all read from this.
+export const sms = {
+  brand: 'Floyd Homes and Land',
+  program: 'Floyd Homes and Land text messages',
+  provider: 'Smarter Contact',
+  messageTypes: 'real estate updates, property and market information, offers, and appointment scheduling and reminders',
+  effective: 'December 7, 2026',
+  // Shown next to the optional, unchecked SMS checkbox on every form that asks for a phone number.
+  consent:
+    'Yes, text me. I agree to receive recurring text messages from Floyd Homes and Land at the phone number above about real estate updates, property and market information, offers, and appointments. Consent is not a condition of any purchase or service. Message frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out at any time.',
+};
+
 export const nav = [
   {
     label: 'Who We Are',
@@ -91,8 +104,9 @@ export const footerLinks = [
 ];
 
 export const legalLinks = [
-  { label: 'Privacy', href: '/privacy/' },
-  { label: 'Terms', href: '/terms/' },
+  { label: 'Privacy Policy', href: '/privacy/' },
+  { label: 'Terms & Conditions', href: '/terms/' },
+  { label: 'SMS Terms', href: '/terms/#sms' },
   { label: 'Accessibility', href: '/accessibility/' },
 ];
 
