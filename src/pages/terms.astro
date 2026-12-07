@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PrivacyText from '../components/PrivacyText.astro';
 import { site, sms } from '../data/site';
 const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.postalCode}`;
 ---
@@ -16,6 +17,8 @@ const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} 
       <nav aria-label="On this page">
         <ul>
           <li><a href="#sms">SMS text message program terms</a></li>
+          <li><a href="#opt-in">How you opt in to texts (the exact wording)</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#website">Using this website</a></li>
           <li><a href="#contact">Contact us</a></li>
         </ul>
@@ -46,8 +49,30 @@ const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} 
       <p><strong>Eligibility.</strong> You must be at least 18 years old and the account holder of the mobile number, or have the account holder's permission, to opt in.</p>
       <p>
         <strong>Privacy.</strong> We do not sell, rent or share your mobile number or your text message opt-in consent with
-        third parties or affiliates for their marketing or promotional purposes. See our <a href="/privacy/">Privacy Policy</a> for details.
+        third parties or affiliates for their marketing or promotional purposes. Our full Privacy Policy is
+        {' '}<a href="#privacy">below on this page</a> and at <a href="/privacy/">floydhomesandland.com/privacy</a>.
       </p>
+
+      <h2 id="opt-in">How you opt in to texts</h2>
+      <p>
+        Every form on our sites that asks for a phone number has this checkbox. It is optional, it is not checked when the
+        page loads, and the form can be sent without it. It sits apart from the box that lets us call or email you.
+      </p>
+      <blockquote class="optin-sample">
+        <p><span aria-hidden="true">&#9744;</span> <strong>Optional.</strong> {sms.consent} See our Privacy Policy and SMS Terms &amp; Conditions.</p>
+      </blockquote>
+      <p>
+        When someone checks the box and submits the form, we record the date, time, page and the exact wording they agreed to.
+        Our first text confirms the opt-in, for example: "{sms.brand}: Thanks for opting in to texts from Dustin Floyd about
+        real estate updates, offers and appointments. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out."
+      </p>
+
+      <h2 id="privacy">Privacy Policy</h2>
+      <p>
+        This is our full Privacy Policy, also posted at <a href="/privacy/">floydhomesandland.com/privacy</a>.
+        {' '}<strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong>
+      </p>
+      <PrivacyText level={3} />
 
       <h2 id="website">Using this website</h2>
       <p>
@@ -92,3 +117,8 @@ const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} 
     </div>
   </section>
 </Base>
+
+<style>
+  .optin-sample { margin: 0; padding: 16px 20px; border-left: 4px solid var(--gold); background: var(--surface); border-radius: var(--radius-sm); }
+  .optin-sample p { margin: 0; }
+</style>
