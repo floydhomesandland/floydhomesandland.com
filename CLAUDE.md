@@ -56,7 +56,7 @@ Treat that file as the source of truth for business facts and copy.
   - Howard Hanna Real Estate Services office: **(757) 547-9691**
   - Sales email (buying/selling): **dustinfloyd@howardhanna.com**
   - All other inquiries: **floydhomesandland@gmail.com**
-  - Office: **128 N Battlefield Blvd, Chesapeake, VA 23320**
+  - Business address: **2425 Land of Promise Rd, Chesapeake, VA 23322** (changed 2026-12-07 to match the 10DLC registration; the Howard Hanna office is no longer shown as FHL's address)
   - Social links: [[TODO: Instagram, Facebook, YouTube, TikTok, LinkedIn, etc.]]
   - Howard Hanna agent site (listings search): https://dustinfloyd.howardhanna.com
 - **Licenses (show exactly as written, e.g. in the footer and on Who We Are):**
@@ -327,3 +327,6 @@ The open list lives here. Strike items through as they arrive.
 | 2026-10-27 | Sales inquiries show dustinfloyd@howardhanna.com; everything else floydhomesandland@gmail.com | Decided (Dustin) |
 | 2026-10-27 | "Sell direct" is an answer on Get Started's "What brings you here?", aimed at mailer recipients; it leads to the one sell-direct form | Decided (Dustin) |
 | 2026-11-02 | Campaign landing pages at /offer/<slug>/, one entry each in src/data/campaigns.ts; leads go to the website-form webhook tagged page=offer/<slug> + Campaign/QR tag lines in Form Details; noindex by default | Proposed (PR) |
+| 2026-12-07 | Terms & Conditions (/terms holds SMS terms, opt-in wording and full privacy policy), Privacy Policy, optional unchecked SMS opt-in on every phone form, for Smarter Contact 10DLC | Decided (Dustin) |
+| 2026-12-07 | Business address 2425 Land of Promise Rd, Chesapeake, VA 23322, to match the 10DLC registration | Decided (Dustin) |
+| 2026-12-07 | Live site hides [[TODO]] boxes and photo placeholders (PUBLIC_HIDE_TODO in production); previews still show them | Decided (Dustin) |
