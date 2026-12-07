@@ -21,12 +21,14 @@ export const site = {
     sales: 'dustinfloyd@howardhanna.com',
     general: 'floydhomesandland@gmail.com',
   },
+  // Business address of Floyd Homes and Land, LLC. Must match the 10DLC (Smarter Contact)
+  // registration exactly (Dustin, 2026-12-07).
   office: {
-    street: '128 N Battlefield Blvd',
+    street: '2425 Land of Promise Rd',
     city: 'Chesapeake',
     region: 'VA',
-    postalCode: '23320',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=128+N+Battlefield+Blvd+Chesapeake+VA+23320',
+    postalCode: '23322',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=2425+Land+of+Promise+Rd+Chesapeake+VA+23322',
   },
   agentSite: 'https://dustinfloyd.howardhanna.com',
   campaignSite: 'https://fhlchesapeakeland.netlify.app',
