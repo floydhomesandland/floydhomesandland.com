@@ -1,11 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site, sms } from '../data/site';
+const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.postalCode}`;
 ---
-<Base title="Terms of Use" description="Terms of Use for floydhomesandland.com, the website of Floyd Homes and Land, LLC., with sales powered by Howard Hanna Real Estate Services.">
+<Base title="Terms & Conditions" description="Terms and Conditions for floydhomesandland.com, including the SMS text message program terms for Floyd Homes and Land, LLC.">
   <section class="section">
-    <div class="wrap wrap--narrow prose">
-      <h1>Terms of Use</h1>
-      <p class="todo">[[TODO: Terms of Use text from Dustin or his attorney. It must cover what the website forms collect, that submissions are stored in Airtable, and how contact consent works.]]</p>
+    <div class="wrap wrap--narrow prose legal-doc">
+      <h1>Terms &amp; Conditions</h1>
+      <p class="muted">Effective {sms.effective}</p>
+      <p>
+        These Terms and Conditions apply to floydhomesandland.com, our campaign pages, and the text message program
+        described below. They are provided by {site.legalName} ("Floyd Homes and Land", "FHL", "we", "us"). Real estate
+        sales are powered by {site.brokerage.name}. By using this website or opting in to our text messages, you agree to these terms.
+      </p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#sms">SMS text message program terms</a></li>
+          <li><a href="#website">Using this website</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="sms">SMS text message program terms</h2>
+      <p><strong>Program.</strong> {sms.program}. Messages are sent by {site.legalName} ({sms.brand}).</p>
+      <p><strong>What you will receive.</strong> If you opt in, we will text you about {sms.messageTypes}, and replies to questions you send us.</p>
+      <p>
+        <strong>How you opt in.</strong> You opt in by checking the optional, unchecked SMS consent box on a form on
+        floydhomesandland.com or one of our campaign pages, and submitting the form with your mobile number. The box says
+        exactly what you are agreeing to. Consent to receive text messages is not a condition of buying or selling
+        property or of any purchase or service.
+      </p>
+      <p><strong>Message frequency.</strong> Message frequency varies.</p>
+      <p><strong>Cost.</strong> Message and data rates may apply. Check your mobile plan for details.</p>
+      <p>
+        <strong>How to opt out.</strong> Reply <strong>STOP</strong> to any message to stop receiving texts. You can also reply
+        END, CANCEL, UNSUBSCRIBE or QUIT. You will get one message confirming you have been unsubscribed, and you will receive
+        no further messages unless you opt in again. To opt back in, reply <strong>START</strong>.
+      </p>
+      <p>
+        <strong>Help.</strong> Reply <strong>HELP</strong> to any message for help, or contact Dustin Floyd at
+        <a href={`tel:${site.phone.tel}`} class="phone-plain">{site.phone.display}</a> or
+        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>.
+      </p>
+      <p><strong>Carriers.</strong> Mobile carriers are not liable for delayed or undelivered messages.</p>
+      <p><strong>Eligibility.</strong> You must be at least 18 years old and the account holder of the mobile number, or have the account holder's permission, to opt in.</p>
+      <p>
+        <strong>Privacy.</strong> We do not sell, rent or share your mobile number or your text message opt-in consent with
+        third parties or affiliates for their marketing or promotional purposes. See our <a href="/privacy/">Privacy Policy</a> for details.
+      </p>
+
+      <h2 id="website">Using this website</h2>
+      <p>
+        <strong>Information only.</strong> The content on this site is general information about real estate, land and
+        development. It is not legal, tax, financial or investment advice. Talk to a qualified professional about your situation.
+      </p>
+      <p>
+        <strong>Listings and figures.</strong> Property information, market figures and estimates are believed to be reliable
+        but are not guaranteed, and can change without notice. Any savings or price figure on a campaign page is an estimate.
+      </p>
+      <p>
+        <strong>Offers.</strong> A promotion or offer on this site or in our mail is subject to its own written terms. If those
+        terms differ from this page, the offer's written terms apply to that offer. If your property is currently listed with
+        another brokerage, nothing on this site is a solicitation of that listing.
+      </p>
+      <p>
+        <strong>Equal housing.</strong> We are committed to the letter and spirit of the federal Fair Housing Act and equal
+        housing opportunity.
+      </p>
+      <p>
+        <strong>Content.</strong> The text, logos, photos and design of this site belong to {site.legalName} or its licensors
+        (including {site.brokerage.name} for its marks). Don't copy or reuse them without our written permission.
+      </p>
+      <p>
+        <strong>Links to other sites.</strong> We link to other websites, such as our Howard Hanna agent site. We are not
+        responsible for their content or practices.
+      </p>
+      <p>
+        <strong>No warranty and limit of liability.</strong> This site is provided "as is". To the extent the law allows,
+        {' '}{site.legalName} is not liable for any indirect or consequential loss from using this site or relying on its content.
+      </p>
+      <p><strong>Governing law.</strong> These terms are governed by the laws of the Commonwealth of Virginia.</p>
+      <p><strong>Changes.</strong> We may update these terms. The effective date at the top shows when they last changed.</p>
+
+      <h2 id="contact">Contact us</h2>
+      <p>
+        {site.legalName}<br />
+        {addr}<br />
+        <a href={`tel:${site.phone.tel}`} class="phone-plain">{site.phone.display}</a><br />
+        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+      </p>
     </div>
   </section>
 </Base>

@@ -106,6 +106,16 @@ export function initForms() {
         body.set(k, isDetail ? '' : valueOf(form, k));
       });
       body.set('consent', String(!!form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked));
+      // SMS opt-in (10DLC). Optional and unchecked by default. When checked we keep the exact
+      // wording they agreed to, the page and the time, so consent can be proven later.
+      const smsBox = form.querySelector<HTMLInputElement>('input[name="sms_consent"]');
+      const smsYes = !!smsBox?.checked;
+      const submittedAt = new Date().toISOString();
+      const smsRecord = smsYes
+        ? `SMS opt-in: YES at ${submittedAt} on ${window.location.href.slice(0, 200)}\nAgreed to: "${smsBox!.dataset.smsText || ''}"`
+        : (smsBox ? 'SMS opt-in: no (box left unchecked)' : '');
+      body.set('sms_consent', String(smsYes));
+      body.set('sms_consent_text', smsYes ? smsBox!.dataset.smsText || '' : '');
       // Campaign landing pages (/offer/<slug>/) tag the lead. The Airtable script stores
       // `page` in Responses → Page; the campaign and QR tag also lead Form Details so
       // they show in the alert email.
@@ -114,10 +124,10 @@ export function initForms() {
       const tagLines = campaign ? [`Campaign: ${campaign}`, ...(qrTag ? [`QR tag: ${qrTag}`] : [])] : [];
       body.set('campaign', campaign);
       body.set('qr_tag', campaign ? qrTag : '');
-      body.set('details', [...tagLines, collectDetails(form)].filter(Boolean).join('\n'));
+      body.set('details', [...tagLines, collectDetails(form), smsRecord].filter(Boolean).join('\n'));
       body.set('page', form.dataset.page || '');
       body.set('page_url', window.location.href.slice(0, 300));
-      body.set('submitted_at', new Date().toISOString());
+      body.set('submitted_at', submittedAt);
 
       sending = true;
       if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }

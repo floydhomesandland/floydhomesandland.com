@@ -1,11 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site, sms } from '../data/site';
+const addr = `${site.office.street}, ${site.office.city}, ${site.office.region} ${site.office.postalCode}`;
 ---
-<Base title="Privacy Policy" description="Privacy Policy for floydhomesandland.com: what the website forms collect, how submissions are stored and how contact consent works.">
+<Base title="Privacy Policy" description="Privacy Policy for floydhomesandland.com: what our forms collect, how we use it, text message privacy, and how to reach us.">
   <section class="section">
-    <div class="wrap wrap--narrow prose">
+    <div class="wrap wrap--narrow prose legal-doc">
       <h1>Privacy Policy</h1>
-      <p class="todo">[[TODO: Privacy Policy text from Dustin or his attorney. It must cover what the website forms collect, that submissions are stored in Airtable, and how contact consent works.]]</p>
+      <p class="muted">Effective {sms.effective}</p>
+      <p>
+        This policy explains how {site.legalName} ("Floyd Homes and Land", "FHL", "we", "us") collects and uses information
+        through floydhomesandland.com, our campaign pages and our text messages.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>What you give us in a form:</strong> your name, phone number, email address, property address, and anything else you choose to tell us, plus how and when you'd like to be contacted.</li>
+        <li><strong>Your choices:</strong> whether you agreed to be contacted and whether you opted in to text messages, with the date, time and page where you did.</li>
+        <li><strong>Campaign information:</strong> if you arrived from a QR code or link on one of our mailers, the code it carried, so we know which mailing reached you.</li>
+        <li><strong>Basic technical data:</strong> our website host keeps standard server logs (such as IP address, browser type and pages requested) to run and secure the site.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To answer your request and provide real estate services you ask for.</li>
+        <li>To call or email you about your inquiry, and to text you if you opted in to text messages.</li>
+        <li>To send the monthly memo if you signed up for it.</li>
+        <li>To understand which of our mailings and pages work, and to keep records of your consent.</li>
+      </ul>
+
+      <h2>Text messages and your mobile number</h2>
+      <p>
+        <strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong>
+        {' '}We do not sell, rent or share your mobile number or your text message opt-in data and consent with anyone for their
+        marketing. The only companies that receive this information are the service providers that deliver our text messages
+        for us (such as our texting platform, {sms.provider}, and the mobile carriers), and only to send our messages.
+      </p>
+      <p>
+        You can opt out of texts at any time by replying STOP. Reply HELP for help. Message frequency varies. Message and data
+        rates may apply. Full program details are in our <a href="/terms/#sms">SMS terms</a>.
+      </p>
+
+      <h2>How we share information</h2>
+      <p>We do not sell your personal information. We share it only:</p>
+      <ul>
+        <li>With service providers that work for us, such as our website host, the database where form submissions are stored (Airtable), our email provider and our texting platform. They may use it only to provide their services to us.</li>
+        <li>With {site.brokerage.name}, the brokerage our real estate sales are powered by, when you work with us on a purchase or sale.</li>
+        <li>When the law requires it, or to protect our rights or the safety of others.</li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li><strong>Texts:</strong> reply STOP to any message.</li>
+        <li><strong>Email:</strong> use the unsubscribe link in any email, or email us.</li>
+        <li><strong>Calls:</strong> tell us you don't want calls and we'll stop.</li>
+        <li><strong>Your information:</strong> email <a href={`mailto:${site.email.general}`}>{site.email.general}</a> to ask what we have about you, or to correct or delete it.</li>
+      </ul>
+
+      <h2>Security and retention</h2>
+      <p>We use reputable providers and limit who can see your information. We keep it as long as needed for the reasons above and to meet legal and recordkeeping requirements, including proof of consent.</p>
+
+      <h2>Children</h2>
+      <p>This site is not meant for children under 13, and we don't knowingly collect their information. Text messages are only for people 18 and older.</p>
+
+      <h2>Changes</h2>
+      <p>We may update this policy. The effective date at the top shows when it last changed.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        {site.legalName}<br />
+        {addr}<br />
+        <a href={`tel:${site.phone.tel}`} class="phone-plain">{site.phone.display}</a><br />
+        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+      </p>
     </div>
   </section>
 </Base>

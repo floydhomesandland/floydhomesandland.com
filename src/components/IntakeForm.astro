@@ -3,7 +3,7 @@
 // success, goes to /thanks/<formKey>/. Fields go in the default slot.
 import Field from './Field.astro';
 import Choices from './Choices.astro';
-import { forms, site, type FormKey } from '../data/site';
+import { forms, site, sms, type FormKey } from '../data/site';
 
 interface Props {
   formKey: FormKey;
@@ -69,14 +69,24 @@ const meta = forms[formKey];
     <label class="consent-label">
       <input type="checkbox" name="consent" value="true" required data-error="Check the box so Dustin is allowed to contact you." aria-describedby={`${formKey}-consent-err`} />
       <span>
-        I agree that Dustin Floyd of {site.legalName} may contact me about {consentTopic} by phone call, text
-        message or email at the contact details above. Message and data rates may apply.
-        See our <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.
+        I agree that Dustin Floyd of {site.legalName} may contact me about {consentTopic} by phone call or
+        email at the contact details above. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms &amp; Conditions</a>.
       </span>
     </label>
     <p class="err" id={`${formKey}-consent-err`} hidden></p>
-    <span class="todo">[[TODO: Dustin to approve consent wording for this form]]</span>
   </div>
+
+  {contact === 'full' && (
+    <div class="field consent consent--sms">
+      <label class="consent-label">
+        <input type="checkbox" name="sms_consent" value="true" data-sms-text={sms.consent} />
+        <span>
+          <strong class="sms-opt">Optional.</strong> {sms.consent} See our <a href="/privacy/">Privacy Policy</a> and
+          {' '}<a href="/terms/#sms">SMS Terms &amp; Conditions</a>.
+        </span>
+      </label>
+    </div>
+  )}
 
   <button type="submit" class="btn btn--primary submit">{submitLabel}</button>
   <p class="status" role="alert" hidden></p>
@@ -127,6 +137,7 @@ const meta = forms[formKey];
   .chip input:focus-visible + span { outline: 3px solid var(--gold-ink); outline-offset: 2px; }
   .consent-label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-weight: 400 !important; font-size: 0.9rem !important; line-height: 1.45 !important; color: var(--muted); }
   .consent-label input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--green-deep); }
+  .consent-label .sms-opt { color: var(--ink); font-weight: 600; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .submit { width: 100%; }
   @media (min-width: 560px) { .submit { width: auto; justify-self: start; } }
